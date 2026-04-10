@@ -1,0 +1,499 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f5f5f5;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2, h3 {
+    text-align: center;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .bulk-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .bulk-row input {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    .form-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .filter-group select {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    .export-btn {
+        margin-left: 0;
+        margin-top: 8px;
+        width: 100%;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    th, td {
+        padding: 6px 4px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .time-inputs {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .time-inputs input {
+        width: 100%;
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.department {
+    background: #ddd;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Touch-friendly buttons for mobile */
+button {
+    margin: 5px;
+    padding: 12px 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    min-height: 44px; /* iOS touch target minimum */
+    min-width: 44px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Better mobile table display */
+@media (max-width: 768px) {
+    table, .submissions-table, .manpower-table {
+        font-size: 11px;
+    }
+    
+    th, td {
+        padding: 8px 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 80px;
+    }
+    
+    /* Stack table rows vertically on very small screens */
+    @media (max-width: 480px) {
+        table, .submissions-table, .manpower-table {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        thead, tbody, th, td, tr {
+            display: block;
+        }
+        
+        tr {
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            padding: 8px;
+        }
+        
+        td {
+            border: none;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 50%;
+            text-align: left;
+            max-width: none;
+            white-space: normal;
+        }
+        
+        td:before {
+            content: attr(data-label) ": ";
+            position: absolute;
+            left: 6px;
+            width: 45%;
+            padding-right: 10px;
+            white-space: nowrap;
+            font-weight: bold;
+            color: #666;
+        }
+    }
+}
+
+.back-btn {
+    background-color: #f44336;
+    padding: 10px 20px;
+}
+
+.back-btn:hover {
+    background-color: #da190b;
+}
+
+.controls {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #e8f5e9;
+    border-radius: 4px;
+}
+
+.controls strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #2e7d32;
+}
+
+.time-inputs {
+    margin: 8px 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.time-inputs label {
+    font-weight: bold;
+    min-width: 80px;
+}
+
+.time-inputs input {
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.hr-section {
+    background-color: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hr-section h4 {
+    color: #2e7d32;
+    border-bottom: 2px solid #4CAF50;
+    padding-bottom: 8px;
+}
+
+.form-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+
+.form-group input,
+.form-group select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.submission-card {
+    background-color: #f9f9f9;
+    border-left: 4px solid #4CAF50;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+.submission-card h5 {
+    margin-top: 0;
+    color: #2e7d32;
+}
+
+.submissions-table {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.submissions-table th {
+    background-color: #81c784;
+    font-size: 14px;
+}
+
+.submissions-table td {
+    font-size: 13px;
+    text-align: left;
+    padding: 6px;
+}
+
+.workers-card {
+    background-color: #f0f8ff;
+    border-left: 4px solid #2196F3;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+.workers-card h5 {
+    margin-top: 0;
+    color: #1565c0;
+    margin-bottom: 8px;
+}
+
+.workers-card ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style-type: none;
+}
+
+.workers-card li {
+    padding: 4px 0;
+    color: #333;
+}
+
+.workers-card li:before {
+    content: "• ";
+    color: #2196F3;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.filter-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.filter-group label {
+    font-weight: bold;
+    color: #333;
+}
+
+.filter-group select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    cursor: pointer;
+    min-width: 200px;
+}
+
+.manpower-date-card {
+    background-color: #e3f2fd;
+    border-left: 4px solid #1976D2;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 4px;
+}
+
+.manpower-date-card h5 {
+    margin-top: 0;
+    color: #1565c0;
+    margin-bottom: 10px;
+}
+
+.manpower-table {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.manpower-table th {
+    background-color: #42a5f5;
+    color: white;
+    font-size: 14px;
+}
+
+.bulk-add-container {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.bulk-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 8px 0;
+    padding: 8px;
+    background-color: white;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+}
+
+.bulk-row input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    min-width: 150px;
+}
+
+.add-row-btn {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-row-btn:hover {
+    background-color: #1976D2;
+}
+
+.remove-row-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.remove-row-btn:hover {
+    background-color: #d32f2f;
+}
+
+.bulk-submit-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.bulk-submit-btn:hover {
+    background-color: #45a049;
+}
+
+.export-btn {
+    background-color: #FF9800;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 15px;
+}
+
+.export-btn:hover {
+    background-color: #F57C00;
+}
+
+#roleSelection {
+    text-align: center;
+    padding: 40px;
+}
+
+#roleSelection button {
+    padding: 15px 30px;
+    font-size: 16px;
+    margin: 10px;
+}
+
+#adminLogin {
+    text-align: center;
+    padding: 20px;
+    background-color: white;
+    border-radius: 4px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+#adminLogin input {
+    padding: 8px;
+    margin: 10px;
+    width: 200px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.install-btn {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 10px auto;
+    display: block;
+}
+
+.install-btn:hover {
+    background-color: #1976D2;
+}

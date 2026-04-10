@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Manpower management system for staff and HR">
+<meta name="theme-color" content="#4CAF50">
+<title>Manpower System</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<h2>MANPOWER SYSTEM</h2>
+
+<!-- ROLE -->
+<div id="roleSelection">
+    <button onclick="login('staff')">Login as Staff/Worker</button>
+    <button onclick="showAdminLogin()">Login as HR</button>
+</div>
+
+<div id="adminLogin" style="display:none;">
+    <input type="password" id="adminPass" placeholder="Enter Password">
+    <button onclick="login('admin')">Enter</button>
+</div>
+
+<!-- STAFF -->
+<div id="staffPanel" style="display:none;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>Staff Overtime Form</h3>
+        <button onclick="backToDashboard()" class="back-btn">← Back to Dashboard</button>
+    </div>
+    <div id="tables"></div>
+    <button onclick="submitData()">Submit to HR</button>
+</div>
+
+<!-- HR -->
+<div id="adminPanel" style="display:none;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>HR Panel</h3>
+        <button onclick="backToDashboard()" class="back-btn">← Back to Dashboard</button>
+    </div>
+
+    <div class="hr-section">
+        <h4>Add New Manpower</h4>
+        <div class="bulk-add-container">
+            <div class="form-group">
+                <input type="text" id="bulkDept" placeholder="Department Name">
+                <button onclick="addBulkRow()" class="add-row-btn">+ Add Row</button>
+            </div>
+            <div id="bulkWorkersList">
+                <div class="bulk-row">
+                    <input type="text" placeholder="Worker Name" class="bulk-name">
+                    <input type="text" placeholder="Position/Role" class="bulk-position">
+                    <button onclick="removeBulkRow(this)" class="remove-row-btn">×</button>
+                </div>
+            </div>
+            <button onclick="addBulkWorkers()" class="bulk-submit-btn">Add All Workers</button>
+        </div>
+    </div>
+
+    <div class="hr-section">
+        <h4>Requested Manpower (By Date)</h4>
+        <div class="filter-group">
+            <label>Filter by Department:</label>
+            <select id="deptFilter" onchange="filterManpowerByDept()">
+                <option value="all">All Departments</option>
+            </select>
+            <button onclick="exportToExcel()" class="export-btn">📊 Export to Excel</button>
+        </div>
+        <div id="manpowerList"></div>
+    </div>
+
+    <div class="hr-section">
+        <h4>Submitted Manpower Records</h4>
+        <div id="submissions"></div>
+    </div>
+</div>
+
+<script src="main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</body>
+</html>
